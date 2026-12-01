@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { locales } from '../../i18n/config';
+import {
+  malkaExhibit,
+  museumCopy,
+  museumMaps,
+  museumOfficial,
+  museumPhoto,
+  museumSlug,
+  photoSource,
+} from '../../lib/casanova-museum';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+
+const { locale } = Astro.props;
+const copy = museumCopy[locale];
+const languageLinks = { es: 'Español', en: 'English', zh: '中文', it: 'Italiano' };
+---
+<BaseLayout
+  locale={locale}
+  title={copy.title}
+  description={copy.description}
+  pathOverride={`/${locale}/${museumSlug}/`}
+  includeSchema={false}
+  topic={{ slug: museumSlug, image: museumPhoto, imageAlt: copy.photoAlt }}
+>
+  <nav class="entity-breadcrumb" aria-label={copy.home}>
+    <ol>
+      <li><a href={`/${locale}/`}>{copy.home}</a></li>
+      <li aria-current="page">{copy.name}</li>
+    </ol>
+  </nav>
+
+  <main class="section">
+    <nav aria-label={copy.language} class="museum-languages">
+      {locales.map((language) => language === locale
+        ? <span aria-current="page">{languageLinks[language]}</span>
+        : <a href={`/${language}/${museumSlug}/`} lang={language}>{languageLinks[language]}</a>
+      )}
+    </nav>
+    <h1 class="section-title">{copy.name}</h1>
+    <div class="section-divider"></div>
+    <p class="about-text">{copy.intro}</p>
+
+    <figure class="museum-photo">
+      <img src={museumPhoto} width="1280" height="960" alt={copy.photoAlt} fetchpriority="high" />
+      <figcaption>
+        <a href={photoSource}>{copy.credit}</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+      </figcaption>
+    </figure>
+
+    <section class="entity-block">
+      <h2 class="entity-h2">{copy.plan}</h2>
+      <dl class="museum-details">
+        <dt>{copy.address}</dt>
+        <dd>Belgrano 445, Tilcara, Jujuy</dd>
+      </dl>
+      <ul class="museum-links">
+        <li><a href={museumMaps}>{copy.map}</a></li>
+      </ul>
+      <p class="about-text">{copy.admission} <a href="mailto:tilcara.comunicacion@filo.uba.ar">tilcara.comunicacion@filo.uba.ar</a></p>
+    </section>
+
+    <section class="entity-block">
+      <h2 class="entity-h2">{copy.collection}</h2>
+      <p class="about-text">{copy.collectionText}</p>
+      <p><a href={museumOfficial}>{copy.museumSource}</a></p>
+    </section>
+    <section class="entity-block">
+      <h2 class="entity-h2">{copy.exhibit}</h2>
+      <p class="about-text">{copy.exhibitText}</p>
+      <p><a href={malkaExhibit}>{copy.exhibitSource}</a></p>
+    </section>
+    <section class="entity-block">
+      <h2 class="entity-h2">{copy.itinerary}</h2>
+      <p class="about-text">{copy.itineraryText}</p>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  main { max-width: 56rem; }
+  main a { text-decoration: underline; overflow-wrap: anywhere; }
+  .museum-languages { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 1.5rem; }
+  .museum-photo { margin: 1.5rem 0; max-width: 38rem; }
+  .museum-photo img { display: block; width: 100%; height: auto; border-radius: .5rem; }
+  figcaption { margin-top: .5rem; font-size: .875rem; }
+  .museum-details { margin: 0 0 1rem; }
+  .museum-details dt { font-weight: 700; }
+  .museum-links { margin: 0 0 1rem; }
+</style>

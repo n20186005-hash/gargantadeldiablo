@@ -12,15 +12,24 @@ interface Props {
   description: string;
   pathOverride?: string;
   includeSchema?: boolean;
+  topic?: { slug: string; image: string; imageAlt: string };
   /** 单语页面（如西语意图子页）：只输出 es-AR + x-default，不输出 en/zh/it 的 hreflang */
   singleLocale?: boolean;
 }
 
-const { locale, title, description, pathOverride, includeSchema = true, singleLocale = false } = Astro.props as Props;
+const { locale, title, description, pathOverride, includeSchema = true, singleLocale = false, topic } = Astro.props as Props;
 const cfg = localeConfig[locale] || localeConfig.es;
 const site = Astro.site ? Astro.site.href.replace(/\/$/, '') : 'https://gargantadeldiablo.com';
 const canonical = pathOverride ? `${site}${pathOverride}` : `${site}/${locale}`;
-const alternates: Record<string, string> = singleLocale
+const defaultPath = topic ? `/es/${topic.slug}/` : '/es';
+const alternates: Record<string, string> = topic
+  ? {
+      'es-AR': `${site}${defaultPath}`,
+      'en-US': `${site}/en/${topic.slug}/`,
+      'zh-CN': `${site}/zh/${topic.slug}/`,
+      'it-IT': `${site}/it/${topic.slug}/`,
+    }
+  : singleLocale
   ? {
       'es-AR': `${site}/es`,
     }
@@ -30,7 +39,8 @@ const alternates: Record<string, string> = singleLocale
     'zh-Hans': `${site}/zh`,
     'it-IT': `${site}/it`,
   };
-const ogImage = `${site}/gallery/garganta-del-diablo-1.jpg`;
+const ogImage = `${site}${topic?.image ?? '/gallery/garganta-del-diablo-1.jpg'}`;
+const ogImageAlt = topic?.imageAlt ?? `${ENTITY.fullName} in ${ENTITY.city}, ${ENTITY.province}, ${ENTITY.country}`;
 const seo = getSeo(locale);
 const schema = includeSchema ? generateSchema(locale, site) : null;
 ---
@@ -56,7 +66,7 @@ const schema = includeSchema ? generateSchema(locale, site) : null;
         <link rel="alternate" hreflang={l} href={url} />
       ))
     }
-    <link rel="alternate" hreflang="x-default" href={`${site}/es`} />
+    <link rel="alternate" hreflang="x-default" href={`${site}${defaultPath}`} />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={cfg.ogLocale} />
@@ -66,16 +76,16 @@ const schema = includeSchema ? generateSchema(locale, site) : null;
         .map((c) => <meta property="og:alternate_locale" content={c.ogLocale} />)
     }
     <meta property="og:url" content={canonical} />
-    <meta property="og:title" content={seo.ogTitle} />
-    <meta property="og:description" content={seo.ogDescription} />
+    <meta property="og:title" content={topic ? title : seo.ogTitle} />
+    <meta property="og:description" content={topic ? description : seo.ogDescription} />
     <meta property="og:site_name" content={seo.siteName} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content={`${ENTITY.fullName} in ${ENTITY.city}, ${ENTITY.province}, ${ENTITY.country}`} />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={seo.ogTitle} />
-    <meta name="twitter:description" content={seo.ogDescription} />
+    <meta name="twitter:title" content={topic ? title : seo.ogTitle} />
+    <meta name="twitter:description" content={topic ? description : seo.ogDescription} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content={`${ENTITY.fullName} in ${ENTITY.city}, ${ENTITY.country}`} />
+    <meta name="twitter:image:alt" content={topic?.imageAlt ?? `${ENTITY.fullName} in ${ENTITY.city}, ${ENTITY.country}`} />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf8f5" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121212" />
