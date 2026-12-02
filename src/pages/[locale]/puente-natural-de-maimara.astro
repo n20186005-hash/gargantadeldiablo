@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { locales } from '../../i18n/config';
+import {
+  puenteCopy,
+  puenteMap,
+  puenteOfficial,
+  puentePhoto,
+  puentePhotoSource,
+  puenteProvince,
+  puenteSlug,
+} from '../../lib/puente';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+
+const { locale } = Astro.props;
+const copy = puenteCopy[locale];
+const languageLinks = { es: 'Español', en: 'English', zh: '中文', it: 'Italiano' };
+---
+<BaseLayout
+  locale={locale}
+  title={copy.title}
+  description={copy.description}
+  pathOverride={`/${locale}/${puenteSlug}/`}
+  includeSchema={false}
+  topic={{ slug: puenteSlug, image: puentePhoto, imageAlt: copy.photoAlt }}
+>
+  <nav class="entity-breadcrumb" aria-label={copy.home}>
+    <ol>
+      <li><a href={`/${locale}/`}>{copy.home}</a></li>
+      <li aria-current="page">{copy.name}</li>
+    </ol>
+  </nav>
+
+  <main class="section">
+    <nav class="language-links" aria-label={copy.languages}>
+      {locales.map((language) => language === locale
+        ? <span aria-current="page">{languageLinks[language]}</span>
+        : <a href={`/${language}/${puenteSlug}/`} lang={language}>{languageLinks[language]}</a>
+      )}
+    </nav>
+    <h1 class="section-title">{copy.name}</h1>
+    <div class="section-divider"></div>
+    <p class="about-text">{copy.intro}</p>
+
+    <section class="entity-block">
+      <h2 class="entity-h2">{copy.directions}</h2>
+      <p class="about-text">{copy.approach}</p>
+      <ul>
+        <li><a href={puenteMap}>{copy.map}</a></li>
+      </ul>
+    </section>
+
+    <section class="entity-block">
+      <h2 class="entity-h2">{copy.visit}</h2>
+      <p class="about-text">{copy.entry}</p>
+      <p><a href={puenteOfficial}>{copy.official}</a></p>
+    </section>
+
+    <section class="entity-block">
+      <h2 class="entity-h2">{copy.safety}</h2>
+      <p class="about-text">{copy.safetyText}</p>
+      <p><a href={puenteProvince}>{copy.province}</a></p>
+    </section>
+
+    <figure>
+      <img src={puentePhoto} width="720" height="1280" alt={copy.photoAlt} fetchpriority="high" />
+      <figcaption>
+        <a href={puentePhotoSource}>OlgaIsa</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · {copy.imageChange}
+      </figcaption>
+    </figure>
+  </main>
+</BaseLayout>
+
+<style>
+  main { max-width: 56rem; }
+  main a { text-decoration: underline; overflow-wrap: anywhere; }
+  .language-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 1.5rem; }
+  figure { margin: 1.5rem 0; max-width: 19rem; }
+  figure img { display: block; width: 100%; height: auto; border-radius: .5rem; }
+  figcaption { margin-top: .5rem; font-size: .875rem; }
+  main ul { margin: 0 0 1rem; }
+  li + li { margin-top: .5rem; }
+</style>
