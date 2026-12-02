@@ -23,6 +23,7 @@ import { tumbayaCopy, tumbayaSlug } from '../../lib/tumbaya';
 import { schuelCopy, schuelSlug } from '../../lib/schuel';
 import { cabildoCopy, cabildoSlug } from '../../lib/cabildo';
 import { gobiernoCopy, gobiernoSlug } from '../../lib/gobierno';
+import { mitreCopy, mitreSlug } from '../../lib/mitre';
 
 export function getStaticPaths() {
   return (['es', 'en', 'zh', 'it'] as Locale[]).map((locale) => ({ params: { locale } }));
@@ -707,6 +708,12 @@ const gobiernoGuide = {
   name: gobiernoCopy[locale].name,
   desc: gobiernoCopy[locale].card,
 };
+const mitreGuide = {
+  href: `/${locale}/${mitreSlug}/`,
+  icon: '🎭',
+  name: mitreCopy[locale].name,
+  desc: mitreCopy[locale].card,
+};
 const museumGuide = {
   href: `/${locale}/${museumSlug}/`,
   icon: '🏛️',
@@ -930,7 +937,7 @@ const museumGuide = {
     <div class="reveal">
       <div class="guides-grid">
         {
-          [...guideLinks.items, museumGuide, terryGuide, pucaraGuide, hornillosGuide, rosarioGuide, stationGuide, yalaGuide, candelariaGuide, puenteGuide, tumbayaGuide, schuelGuide, cabildoGuide, gobiernoGuide].map((g) => (
+          [...guideLinks.items, museumGuide, terryGuide, pucaraGuide, hornillosGuide, rosarioGuide, stationGuide, yalaGuide, candelariaGuide, puenteGuide, tumbayaGuide, schuelGuide, cabildoGuide, gobiernoGuide, mitreGuide].map((g) => (
             <a class="guide-card" href={g.href}>
               <div class="guide-icon">{g.icon}</div>
               <div>
