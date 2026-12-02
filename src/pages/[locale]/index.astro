@@ -36,6 +36,7 @@ import { quiacamercadoCopy, quiacamercadoSlug } from '../../lib/quiacamercado';
 import { maimarastationCopy, maimarastationSlug } from '../../lib/maimarastation';
 import { yalaferiaCopy, yalaferiaSlug } from '../../lib/yalaferia';
 import { vallemercedCopy, vallemercedSlug } from '../../lib/vallemerced';
+import { purmastationCopy, purmastationSlug } from '../../lib/purmastation';
 import { yrigoyenCopy, yrigoyenSlug } from '../../lib/yrigoyen';
 import { catedralCopy, catedralSlug } from '../../lib/catedral';
 import { plazaCopy, plazaSlug } from '../../lib/plazabelgrano';
@@ -847,6 +848,12 @@ const vallemercedGuide = {
   name: vallemercedCopy[locale].name,
   desc: vallemercedCopy[locale].card,
 };
+const purmastationGuide = {
+  href: `/${locale}/${purmastationSlug}/`,
+  icon: '🚆',
+  name: purmastationCopy[locale].name,
+  desc: purmastationCopy[locale].card,
+};
 const museumGuide = {
   href: `/${locale}/${museumSlug}/`,
   icon: '🏛️',
@@ -1070,7 +1077,7 @@ const museumGuide = {
     <div class="reveal">
       <div class="guides-grid">
         {
-          [...guideLinks.items, museumGuide, terryGuide, pucaraGuide, hornillosGuide, rosarioGuide, stationGuide, yalaGuide, candelariaGuide, puenteGuide, tumbayaGuide, schuelGuide, cabildoGuide, gobiernoGuide, mitreGuide, xibiGuide, sanMartinGuide, volcanGuide, cienagaGuide, mercadoGuide, lavalleGuide, franciscoGuide, reyesGuide, calileguaGuide, viejaGuide, cemeteryGuide, plazaGuide, catedralGuide, yrigoyenGuide, sanpedroGuide, quiacamercadoGuide, maimarastationGuide, yalaferiaGuide, vallemercedGuide].map((g) => (
+          [...guideLinks.items, museumGuide, terryGuide, pucaraGuide, hornillosGuide, rosarioGuide, stationGuide, yalaGuide, candelariaGuide, puenteGuide, tumbayaGuide, schuelGuide, cabildoGuide, gobiernoGuide, mitreGuide, xibiGuide, sanMartinGuide, volcanGuide, cienagaGuide, mercadoGuide, lavalleGuide, franciscoGuide, reyesGuide, calileguaGuide, viejaGuide, cemeteryGuide, plazaGuide, catedralGuide, yrigoyenGuide, sanpedroGuide, quiacamercadoGuide, maimarastationGuide, yalaferiaGuide, vallemercedGuide, purmastationGuide].map((g) => (
             <a class="guide-card" href={g.href}>
               <div class="guide-icon">{g.icon}</div>
               <div>
