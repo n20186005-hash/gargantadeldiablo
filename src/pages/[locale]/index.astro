@@ -32,6 +32,7 @@ import { mercadoCopy, mercadoSlug } from '../../lib/mercado';
 import { lavalleCopy, lavalleSlug } from '../../lib/lavalle';
 import { franciscoCopy, franciscoSlug } from '../../lib/francisco';
 import { sanpedroCopy, sanpedroSlug } from '../../lib/sanpedro';
+import { quiacamercadoCopy, quiacamercadoSlug } from '../../lib/quiacamercado';
 import { yrigoyenCopy, yrigoyenSlug } from '../../lib/yrigoyen';
 import { catedralCopy, catedralSlug } from '../../lib/catedral';
 import { plazaCopy, plazaSlug } from '../../lib/plazabelgrano';
@@ -819,6 +820,12 @@ const sanpedroGuide = {
   name: sanpedroCopy[locale].name,
   desc: sanpedroCopy[locale].card,
 };
+const quiacamercadoGuide = {
+  href: `/${locale}/${quiacamercadoSlug}/`,
+  icon: '🧺',
+  name: quiacamercadoCopy[locale].name,
+  desc: quiacamercadoCopy[locale].card,
+};
 const museumGuide = {
   href: `/${locale}/${museumSlug}/`,
   icon: '🏛️',
@@ -1042,7 +1049,7 @@ const museumGuide = {
     <div class="reveal">
       <div class="guides-grid">
         {
-          [...guideLinks.items, museumGuide, terryGuide, pucaraGuide, hornillosGuide, rosarioGuide, stationGuide, yalaGuide, candelariaGuide, puenteGuide, tumbayaGuide, schuelGuide, cabildoGuide, gobiernoGuide, mitreGuide, xibiGuide, sanMartinGuide, volcanGuide, cienagaGuide, mercadoGuide, lavalleGuide, franciscoGuide, reyesGuide, calileguaGuide, viejaGuide, cemeteryGuide, plazaGuide, catedralGuide, yrigoyenGuide, sanpedroGuide].map((g) => (
+          [...guideLinks.items, museumGuide, terryGuide, pucaraGuide, hornillosGuide, rosarioGuide, stationGuide, yalaGuide, candelariaGuide, puenteGuide, tumbayaGuide, schuelGuide, cabildoGuide, gobiernoGuide, mitreGuide, xibiGuide, sanMartinGuide, volcanGuide, cienagaGuide, mercadoGuide, lavalleGuide, franciscoGuide, reyesGuide, calileguaGuide, viejaGuide, cemeteryGuide, plazaGuide, catedralGuide, yrigoyenGuide, sanpedroGuide, quiacamercadoGuide].map((g) => (
             <a class="guide-card" href={g.href}>
               <div class="guide-icon">{g.icon}</div>
               <div>
