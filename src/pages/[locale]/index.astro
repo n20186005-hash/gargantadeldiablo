@@ -31,6 +31,7 @@ import { cienagaCopy, cienagaSlug } from '../../lib/cienaga';
 import { mercadoCopy, mercadoSlug } from '../../lib/mercado';
 import { lavalleCopy, lavalleSlug } from '../../lib/lavalle';
 import { franciscoCopy, franciscoSlug } from '../../lib/francisco';
+import { cemeteryCopy, cemeterySlug } from '../../lib/elsalvador';
 import { viejaCopy, viejaSlug } from '../../lib/vieja';
 import { calileguaCopy, calileguaSlug } from '../../lib/calilegua';
 import { reyesCopy, reyesSlug } from '../../lib/reyes';
@@ -784,6 +785,12 @@ const viejaGuide = {
   name: viejaCopy[locale].name,
   desc: viejaCopy[locale].card,
 };
+const cemeteryGuide = {
+  href: `/${locale}/${cemeterySlug}/`,
+  icon: '🏛️',
+  name: cemeteryCopy[locale].name,
+  desc: cemeteryCopy[locale].card,
+};
 const museumGuide = {
   href: `/${locale}/${museumSlug}/`,
   icon: '🏛️',
@@ -1007,7 +1014,7 @@ const museumGuide = {
     <div class="reveal">
       <div class="guides-grid">
         {
-          [...guideLinks.items, museumGuide, terryGuide, pucaraGuide, hornillosGuide, rosarioGuide, stationGuide, yalaGuide, candelariaGuide, puenteGuide, tumbayaGuide, schuelGuide, cabildoGuide, gobiernoGuide, mitreGuide, xibiGuide, sanMartinGuide, volcanGuide, cienagaGuide, mercadoGuide, lavalleGuide, franciscoGuide, reyesGuide, calileguaGuide, viejaGuide].map((g) => (
+          [...guideLinks.items, museumGuide, terryGuide, pucaraGuide, hornillosGuide, rosarioGuide, stationGuide, yalaGuide, candelariaGuide, puenteGuide, tumbayaGuide, schuelGuide, cabildoGuide, gobiernoGuide, mitreGuide, xibiGuide, sanMartinGuide, volcanGuide, cienagaGuide, mercadoGuide, lavalleGuide, franciscoGuide, reyesGuide, calileguaGuide, viejaGuide, cemeteryGuide].map((g) => (
             <a class="guide-card" href={g.href}>
               <div class="guide-icon">{g.icon}</div>
               <div>
