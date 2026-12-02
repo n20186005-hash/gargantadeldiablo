@@ -11,6 +11,7 @@ import { UV_COLORS, uvLevelIndex, weatherIcon, weatherKey } from '../../lib/weat
 import { buildWeatherAdvice, renderAdviceHtml } from '../../lib/weather-advice';
 import galleryImagesData from '../../gallery-data.json';
 import { museumCopy, museumSlug } from '../../lib/casanova-museum';
+import { terryCopy, terrySlug } from '../../lib/terry-museum';
 
 export function getStaticPaths() {
   return (['es', 'en', 'zh', 'it'] as Locale[]).map((locale) => ({ params: { locale } }));
@@ -623,6 +624,12 @@ const GUIDE_LINKS: Record<Locale, { title: string; items: { href: string; icon: 
   },
 };
 const guideLinks = GUIDE_LINKS[locale];
+const terryGuide = {
+  href: `/${locale}/${terrySlug}/`,
+  icon: '🖼️',
+  name: terryCopy[locale].name,
+  desc: terryCopy[locale].card,
+};
 const museumGuide = {
   href: `/${locale}/${museumSlug}/`,
   icon: '🏛️',
@@ -846,7 +853,7 @@ const museumGuide = {
     <div class="reveal">
       <div class="guides-grid">
         {
-          [...guideLinks.items, museumGuide].map((g) => (
+          [...guideLinks.items, museumGuide, terryGuide].map((g) => (
             <a class="guide-card" href={g.href}>
               <div class="guide-icon">{g.icon}</div>
               <div>
