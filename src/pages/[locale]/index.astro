@@ -34,6 +34,7 @@ import { franciscoCopy, franciscoSlug } from '../../lib/francisco';
 import { sanpedroCopy, sanpedroSlug } from '../../lib/sanpedro';
 import { quiacamercadoCopy, quiacamercadoSlug } from '../../lib/quiacamercado';
 import { maimarastationCopy, maimarastationSlug } from '../../lib/maimarastation';
+import { yalaferiaCopy, yalaferiaSlug } from '../../lib/yalaferia';
 import { yrigoyenCopy, yrigoyenSlug } from '../../lib/yrigoyen';
 import { catedralCopy, catedralSlug } from '../../lib/catedral';
 import { plazaCopy, plazaSlug } from '../../lib/plazabelgrano';
@@ -833,6 +834,12 @@ const maimarastationGuide = {
   name: maimarastationCopy[locale].name,
   desc: maimarastationCopy[locale].card,
 };
+const yalaferiaGuide = {
+  href: `/${locale}/${yalaferiaSlug}/`,
+  icon: '🥖',
+  name: yalaferiaCopy[locale].name,
+  desc: yalaferiaCopy[locale].card,
+};
 const museumGuide = {
   href: `/${locale}/${museumSlug}/`,
   icon: '🏛️',
@@ -1056,7 +1063,7 @@ const museumGuide = {
     <div class="reveal">
       <div class="guides-grid">
         {
-          [...guideLinks.items, museumGuide, terryGuide, pucaraGuide, hornillosGuide, rosarioGuide, stationGuide, yalaGuide, candelariaGuide, puenteGuide, tumbayaGuide, schuelGuide, cabildoGuide, gobiernoGuide, mitreGuide, xibiGuide, sanMartinGuide, volcanGuide, cienagaGuide, mercadoGuide, lavalleGuide, franciscoGuide, reyesGuide, calileguaGuide, viejaGuide, cemeteryGuide, plazaGuide, catedralGuide, yrigoyenGuide, sanpedroGuide, quiacamercadoGuide, maimarastationGuide].map((g) => (
+          [...guideLinks.items, museumGuide, terryGuide, pucaraGuide, hornillosGuide, rosarioGuide, stationGuide, yalaGuide, candelariaGuide, puenteGuide, tumbayaGuide, schuelGuide, cabildoGuide, gobiernoGuide, mitreGuide, xibiGuide, sanMartinGuide, volcanGuide, cienagaGuide, mercadoGuide, lavalleGuide, franciscoGuide, reyesGuide, calileguaGuide, viejaGuide, cemeteryGuide, plazaGuide, catedralGuide, yrigoyenGuide, sanpedroGuide, quiacamercadoGuide, maimarastationGuide, yalaferiaGuide].map((g) => (
             <a class="guide-card" href={g.href}>
               <div class="guide-icon">{g.icon}</div>
               <div>
