@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { locales } from '../../i18n/config';
+import {
+  cabildoCopy,
+  cabildoMap,
+  cabildoExhibit,
+  cabildoTickets,
+  cabildoOfficial,
+  cabildoPhoto,
+  cabildoPhotoSource,
+  cabildoSlug,
+} from '../../lib/cabildo';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+
+const { locale } = Astro.props;
+const copy = cabildoCopy[locale];
+const languageLinks = { es: 'Español', en: 'English', zh: '中文', it: 'Italiano' };
+---
+<BaseLayout
+  locale={locale}
+  title={copy.title}
+  description={copy.description}
+  pathOverride={`/${locale}/${cabildoSlug}/`}
+  includeSchema={false}
+  topic={{ slug: cabildoSlug, image: cabildoPhoto, imageAlt: copy.photoAlt }}
+>
+  <nav class="entity-breadcrumb" aria-label={copy.home}>
+    <ol>
+      <li><a href={`/${locale}/`}>{copy.home}</a></li>
+      <li aria-current="page">{copy.name}</li>
+    </ol>
+  </nav>
+
+  <main class="section">
+    <nav class="language-links" aria-label={copy.languages}>
+      {locales.map((language) => language === locale
+        ? <span aria-current="page">{languageLinks[language]}</span>
+        : <a href={`/${language}/${cabildoSlug}/`} lang={language}>{languageLinks[language]}</a>
+      )}
+    </nav>
+    <h1 class="section-title">{copy.name}</h1>
+    <div class="section-divider"></div>
+    <p class="about-text">{copy.intro}</p>
+
+    <figure>
+      <img src={cabildoPhoto} width="1224" height="537" alt={copy.photoAlt} fetchpriority="high" />
+      <figcaption>
+        <a href={cabildoPhotoSource}>Dpalma01</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · {copy.imageChange}
+      </figcaption>
+    </figure>
+
+    <section class="entity-block">
+      <h2 class="entity-h2">{copy.directions}</h2>
+      <p class="about-text">{copy.approach}</p>
+      <ul>
+        <li><a href={cabildoMap}>{copy.map}</a></li>
+      </ul>
+    </section>
+
+    <section class="entity-block">
+      <h2 class="entity-h2">{copy.visit}</h2>
+      <p class="about-text">{copy.hours}</p>
+      <p class="about-text">{copy.entry}</p>
+      <ul>
+        <li><a href={cabildoOfficial}>{copy.official}</a></li>
+        <li><a href={cabildoTickets}>{copy.tickets}</a></li>
+      </ul>
+    </section>
+
+    <section class="entity-block">
+      <h2 class="entity-h2">{copy.exhibits}</h2>
+      <p class="about-text">{copy.exhibitText}</p>
+      <p class="about-text">{copy.accessibility}</p>
+      <p><a href={cabildoExhibit}>{copy.exhibitSource}</a></p>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  main { max-width: 56rem; }
+  main a { text-decoration: underline; overflow-wrap: anywhere; }
+  .language-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 1.5rem; }
+  figure { margin: 1.5rem 0; max-width: 27rem; }
+  figure img { display: block; width: 100%; height: auto; border-radius: .5rem; }
+  figcaption { margin-top: .5rem; font-size: .875rem; }
+  main ul { margin: 0 0 1rem; }
+  li + li { margin-top: .5rem; }
+</style>
