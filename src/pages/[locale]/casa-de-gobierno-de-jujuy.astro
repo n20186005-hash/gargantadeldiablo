@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { locales } from '../../i18n/config';
+import { cabildoSlug } from '../../lib/cabildo';
+import {
+  gobiernoCopy,
+  gobiernoMap,
+  gobiernoHeritage,
+  gobiernoBookings,
+  gobiernoCulture,
+  gobiernoPhoto,
+  gobiernoPhotoSource,
+  gobiernoSlug,
+} from '../../lib/gobierno';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+
+const { locale } = Astro.props;
+const copy = gobiernoCopy[locale];
+const languageLinks = { es: 'Español', en: 'English', zh: '中文', it: 'Italiano' };
+---
+<BaseLayout
+  locale={locale}
+  title={copy.title}
+  description={copy.description}
+  pathOverride={`/${locale}/${gobiernoSlug}/`}
+  includeSchema={false}
+  topic={{ slug: gobiernoSlug, image: gobiernoPhoto, imageAlt: copy.photoAlt }}
+>
+  <nav class="entity-breadcrumb" aria-label={copy.home}>
+    <ol>
+      <li><a href={`/${locale}/`}>{copy.home}</a></li>
+      <li aria-current="page">{copy.name}</li>
+    </ol>
+  </nav>
+
+  <main class="section">
+    <nav class="language-links" aria-label={copy.languages}>
+      {locales.map((language) => language === locale
+        ? <span aria-current="page">{languageLinks[language]}</span>
+        : <a href={`/${language}/${gobiernoSlug}/`} lang={language}>{languageLinks[language]}</a>
+      )}
+    </nav>
+    <h1 class="section-title">{copy.name}</h1>
+    <div class="section-divider"></div>
+    <p class="about-text">{copy.intro}</p>
+
+    <figure>
+      <img src={gobiernoPhoto} width="728" height="979" alt={copy.photoAlt} fetchpriority="high" />
+      <figcaption>
+        <a href={gobiernoPhotoSource}>Sergio Farz</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · {copy.imageChange}
+      </figcaption>
+    </figure>
+
+    <section class="entity-block">
+      <h2 class="entity-h2">{copy.directions}</h2>
+      <p class="about-text">{copy.approach}</p>
+      <ul>
+        <li><a href={gobiernoMap}>{copy.map}</a></li>
+      </ul>
+    </section>
+
+    <section class="entity-block">
+      <h2 class="entity-h2">{copy.visit}</h2>
+      <p class="about-text">{copy.hours}</p>
+      <p class="about-text">{copy.groups}</p>
+      <ul>
+        <li><a href={gobiernoCulture}>{copy.official}</a></li>
+        <li><a href={gobiernoBookings}>{copy.contact}</a></li>
+      </ul>
+    </section>
+
+    <section class="entity-block">
+      <h2 class="entity-h2">{copy.exhibits}</h2>
+      <p class="about-text">{copy.exhibitText}</p>
+      <p><a href={gobiernoHeritage}>{copy.heritage}</a></p>
+    </section>
+    <section class="entity-block">
+      <h2 class="entity-h2">{copy.nearby}</h2>
+      <p><a href={`/${locale}/${cabildoSlug}/`}>{copy.cabildo}</a></p>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  main { max-width: 56rem; }
+  main a { text-decoration: underline; overflow-wrap: anywhere; }
+  .language-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 1.5rem; }
+  figure { margin: 1.5rem 0; max-width: 22rem; }
+  figure img { display: block; width: 100%; height: auto; border-radius: .5rem; }
+  figcaption { margin-top: .5rem; font-size: .875rem; }
+  main ul { margin: 0 0 1rem; }
+  li + li { margin-top: .5rem; }
+</style>
