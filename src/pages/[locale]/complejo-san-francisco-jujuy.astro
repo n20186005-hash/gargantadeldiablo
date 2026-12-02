@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { locales } from '../../i18n/config';
+import { lavalleCopy, lavalleSlug } from '../../lib/lavalle';
+import {
+  franciscoChurchMap,
+  franciscoCity,
+  franciscoCopy,
+  franciscoEvents,
+  franciscoHeritage,
+  franciscoMuseumMap,
+  franciscoOrder,
+  franciscoPhone,
+  franciscoPhoto,
+  franciscoSlug,
+} from '../../lib/francisco';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+
+const { locale } = Astro.props;
+const copy = franciscoCopy[locale];
+const languageLinks = { es: 'Español', en: 'English', zh: '中文', it: 'Italiano' };
+---
+<BaseLayout
+  locale={locale}
+  title={copy.title}
+  description={copy.description}
+  pathOverride={`/${locale}/${franciscoSlug}/`}
+  includeSchema={false}
+  topic={{ slug: franciscoSlug, image: franciscoPhoto, imageAlt: copy.photoAlt }}
+>
+  <nav class="entity-breadcrumb" aria-label={copy.home}>
+    <ol>
+      <li><a href={`/${locale}/`}>{copy.home}</a></li>
+      <li aria-current="page">{copy.name}</li>
+    </ol>
+  </nav>
+
+  <main class="section">
+    <nav class="language-links" aria-label={copy.languages}>
+      {locales.map((language) => language === locale
+        ? <span aria-current="page">{languageLinks[language]}</span>
+        : <a href={`/${language}/${franciscoSlug}/`} lang={language}>{languageLinks[language]}</a>
+      )}
+    </nav>
+    <h1 class="section-title">{copy.name}</h1>
+    <div class="section-divider"></div>
+    <p class="about-text">{copy.intro}</p>
+
+    <figure>
+      <img src={franciscoPhoto} width="1280" height="762" alt={copy.photoAlt} fetchpriority="high" />
+      <figcaption>
+        <a href={franciscoHeritage}>Alberto Petrina · Argentina.gob.ar</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · {copy.photoNote}
+      </figcaption>
+    </figure>
+
+    <section class="entity-block">
+      <h2 class="entity-h2">{copy.directions}</h2>
+      <p class="about-text">{copy.approach}</p>
+      <p><a href={franciscoChurchMap}>{copy.churchMap}</a></p>
+      <p><a href={franciscoMuseumMap}>{copy.museumMap}</a></p>
+    </section>
+
+    <section class="entity-block">
+      <h2 class="entity-h2">{copy.faq}</h2>
+      {copy.questions.map(({ question, answer }) => (
+        <div>
+          <h3>{question}</h3>
+          <p class="about-text">{answer}</p>
+        </div>
+      ))}
+      <p>{copy.contact} <a href={franciscoPhone.href}>{franciscoPhone.display}</a></p>
+    </section>
+
+    <section class="entity-block">
+      <h2 class="entity-h2">{copy.nearby}</h2>
+      <p><a href={`/${locale}/${lavalleSlug}/`}>{lavalleCopy[locale].name}</a></p>
+    </section>
+
+    <section class="entity-block">
+      <h2 class="entity-h2">{copy.sources}</h2>
+      <ul>
+        <li><a href={franciscoOrder}>{copy.orderSource}</a></li>
+        <li><a href={franciscoCity}>{copy.citySource}</a></li>
+        <li><a href={franciscoHeritage}>{copy.heritageSource}</a></li>
+        <li><a href={franciscoEvents}>{copy.eventsSource}</a></li>
+      </ul>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  main { max-width: 56rem; }
+  main:lang(zh),
+  .entity-breadcrumb:lang(zh),
+  .language-links a[lang="zh"] {
+    font-family: "DM Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Serif CJK SC", Georgia, serif;
+  }
+  main a { text-decoration: underline; overflow-wrap: anywhere; }
+  .language-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 1.5rem; }
+  figure { margin: 1.5rem 0; max-width: 27rem; }
+  figure img { display: block; width: 100%; height: auto; border-radius: .5rem; }
+  figcaption { margin-top: .5rem; font-size: .875rem; }
+  h3 { margin: 1.25rem 0 .4rem; }
+</style>
