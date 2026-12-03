@@ -57,6 +57,7 @@ import { yavichicoCopy, yavichicoSlug } from '../../lib/yavichico';
 import { puestomarquesCopy, puestomarquesSlug } from '../../lib/puestomarques';
 import { casabindovillageCopy, casabindovillageSlug } from '../../lib/casabindovillage';
 import { coranzuliCopy, coranzuliSlug } from '../../lib/coranzuli';
+import { susquesvillageCopy, susquesvillageSlug } from '../../lib/susquesvillage';
 import { yrigoyenCopy, yrigoyenSlug } from '../../lib/yrigoyen';
 import { catedralCopy, catedralSlug } from '../../lib/catedral';
 import { plazaCopy, plazaSlug } from '../../lib/plazabelgrano';
@@ -994,6 +995,12 @@ const coranzuliGuide = {
   name: coranzuliCopy[locale].name,
   desc: coranzuliCopy[locale].card,
 };
+const susquesvillageGuide = {
+  href: `/${locale}/${susquesvillageSlug}/`,
+  icon: '⛰️',
+  name: susquesvillageCopy[locale].name,
+  desc: susquesvillageCopy[locale].card,
+};
 const museumGuide = {
   href: `/${locale}/${museumSlug}/`,
   icon: '🏛️',
@@ -1217,7 +1224,7 @@ const museumGuide = {
     <div class="reveal">
       <div class="guides-grid">
         {
-          [...guideLinks.items, museumGuide, terryGuide, pucaraGuide, hornillosGuide, rosarioGuide, stationGuide, yalaGuide, candelariaGuide, puenteGuide, tumbayaGuide, schuelGuide, cabildoGuide, gobiernoGuide, mitreGuide, xibiGuide, sanMartinGuide, volcanGuide, cienagaGuide, mercadoGuide, lavalleGuide, franciscoGuide, reyesGuide, calileguaGuide, viejaGuide, cemeteryGuide, plazaGuide, catedralGuide, yrigoyenGuide, sanpedroGuide, quiacamercadoGuide, maimarastationGuide, yalaferiaGuide, vallemercedGuide, purmastationGuide, libertadorplazaGuide, qhapaqjujuyGuide, sagradoldGuide, barcenacuestaGuide, cusilunaGuide, stabarbaraGuide, caspalaGuide, espinazoGuide, huancarGuide, maimaraplazaGuide, monolitomaiGuide, quiacasocorroGuide, alfarcitoGuide, yavivillageGuide, cieneguillasGuide, casiraGuide, yavichicoGuide, puestomarquesGuide, casabindovillageGuide, coranzuliGuide].map((g) => (
+          [...guideLinks.items, museumGuide, terryGuide, pucaraGuide, hornillosGuide, rosarioGuide, stationGuide, yalaGuide, candelariaGuide, puenteGuide, tumbayaGuide, schuelGuide, cabildoGuide, gobiernoGuide, mitreGuide, xibiGuide, sanMartinGuide, volcanGuide, cienagaGuide, mercadoGuide, lavalleGuide, franciscoGuide, reyesGuide, calileguaGuide, viejaGuide, cemeteryGuide, plazaGuide, catedralGuide, yrigoyenGuide, sanpedroGuide, quiacamercadoGuide, maimarastationGuide, yalaferiaGuide, vallemercedGuide, purmastationGuide, libertadorplazaGuide, qhapaqjujuyGuide, sagradoldGuide, barcenacuestaGuide, cusilunaGuide, stabarbaraGuide, caspalaGuide, espinazoGuide, huancarGuide, maimaraplazaGuide, monolitomaiGuide, quiacasocorroGuide, alfarcitoGuide, yavivillageGuide, cieneguillasGuide, casiraGuide, yavichicoGuide, puestomarquesGuide, casabindovillageGuide, coranzuliGuide, susquesvillageGuide].map((g) => (
             <a class="guide-card" href={g.href}>
               <div class="guide-icon">{g.icon}</div>
               <div>
